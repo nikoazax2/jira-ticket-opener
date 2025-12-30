@@ -1,0 +1,61 @@
+{
+    "name": "jira-ticket-opener",
+    "displayName": "Jira Ticket Opener",
+    "description": "Open the Jira ticket corresponding to the current Git branch",
+    "version": "1.0.1",
+    "publisher": "nicolasage",
+    "icon": "logo.png",
+    "engines": {
+        "vscode": "^1.82.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./extension.js",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/nikoazax2/jira-ticket-opener"
+    },
+    "contributes": {
+        "commands": [
+            {
+                "command": "jira-ticket-opener.openTicket",
+                "title": "Jira: Open Ticket"
+            }
+        ],
+        "configuration": {
+            "title": "Jira Ticket Opener",
+            "properties": {
+                "jiraTicketOpener.baseUrl": {
+                    "type": "string",
+                    "default": "https://your-company.atlassian.net/browse/",
+                    "description": "Jira project base URL (e.g., https://your-company.atlassian.net/browse/PROJECT-)"
+                },
+                "jiraTicketOpener.ticketPattern": {
+                    "type": "string",
+                    "default": "\\d{5,6}",
+                    "description": "Regular expression to extract ticket number from branch name (default: 5-6 digits)"
+                },
+                "jiraTicketOpener.chromeProfile": {
+                    "type": "string",
+                    "default": "Default",
+                    "description": "Chrome profile to use (chrome://version/ -> Profile Path, last folder)"
+                },
+                "jiraTicketOpener.chromePath": {
+                    "type": "string",
+                    "default": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+                    "description": "Path to Chrome executable"
+                }
+            }
+        }
+    },
+    "dependencies": {
+        "simple-git": "^3.27.0"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.82.0"
+    }
+}
